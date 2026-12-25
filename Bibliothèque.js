@@ -12,3 +12,16 @@ document.getElementById("Retour").addEventListener("click", function() {
   document.getElementById("Bibliotheque").style.display = "none";
 
 });
+
+document.getElementById("Ajouter").addEventListener("click", function() {
+
+  let fichier = document.getElementById("Fichier").files[0];
+
+  if (fichier === undefined) {
+    alert("Veuillez sélectionner un fichier !");
+  }
+  else {
+    alert("Fichier sélectionné !");
+  }
+
+});
