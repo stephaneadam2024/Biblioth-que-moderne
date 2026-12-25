@@ -6,7 +6,6 @@ document.getElementById("Start").addEventListener("click", function() {
 
 });
 document.getElementById("Retour").addEventListener("click", function() {
-alert("Le bouton fonctionne !");
   document.getElementById("Accueil").style.display = "block";
 
   document.getElementById("Bibliotheque").style.display = "none";
