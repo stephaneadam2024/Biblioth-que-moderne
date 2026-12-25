@@ -1,0 +1,47 @@
+body {
+  background-color: cyan;
+}
+#Accueil {
+  margin-top: 300px;
+  text-align: right;
+}
+
+#Start {
+  background-color: red;
+}
+#Titre {
+  background-color: yellowgreen;
+}
+
+.Menu {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.Menu button {
+  background-color: gold;
+  margin-bottom: 10px;
+}
+
+.Livre button {
+  background-color: coral;
+}
+
+.Livre {
+  margin-bottom: 40px;
+}
+
+.Galerie {
+  display: grid;
+  gap: 10px;
+  
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.Galerie button {
+  background-color: khaki;
+}
+#Bibliotheque {
+  display: none;
+}
