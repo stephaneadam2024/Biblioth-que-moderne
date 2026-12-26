@@ -53,35 +53,72 @@
   <section id="Bibliotheque" style="display:none">
 
     
+
 <div class="BibliothequeCommune">
 
   <h2>📚 Bibliothèque commune</h2>
   <p>Découvrez les ouvrages proposés par notre plateforme.</p>
 
+  <!-- CATALOGUE DES LIVRES -->
+
   <div class="Livres">
 
-  <div class="CarteLivre">
-    <div class="Couverture">📕</div>
-    <h3 id="Livre1">Le Voyage Mystérieux</h3>
-    <p id="Desc1">Un jeune explorateur part à la découverte d'une île inconnue.</p>
-    <button onclick="ouvrirLivre('Livre1', 'Le Voyage Mystérieux')">Lire</button>
+    <div class="CarteLivre">
+      <div class="Couverture">📕</div>
+      <h3>Le Voyage Mystérieux</h3>
+      <p>Un jeune explorateur part à la découverte d'une île inconnue.</p>
+      <button type="button">Lire</button>
+    </div>
+
+    <div class="CarteLivre">
+      <div class="Couverture">📙</div>
+      <h3>Les Secrets de l'Espace</h3>
+      <p>Un livre qui explique les planètes, les étoiles et les galaxies.</p>
+      <button type="button">Lire</button>
+    </div>
+
+    <div class="CarteLivre">
+      <div class="Couverture">📘</div>
+      <h3>Apprendre à Programmer</h3>
+      <p>Une introduction simple au développement web avec HTML, CSS et JavaScript.</p>
+      <button type="button">Lire</button>
+    </div>
+
   </div>
 
-  <div class="CarteLivre">
-    <div class="Couverture">📙</div>
-    <h3 id="Livre2">Les Secrets de l'Espace</h3>
-    <p id="Desc2">Un livre qui explique les planètes, les étoiles et les galaxies.</p>
-    <button onclick="ouvrirLivre('Livre2','Les Secrets de l\'Espace')">Lire</button>
+  <!-- PROPOSITION DE LIVRE -->
+<button id="AfficherProposition" type="button" aria-expanded="false">
+  📤 Proposer un livre
+</button>
+  <div class="PropositionLivre" id="FormulaireProposition" hidden>
+
+    <h2>📤 Proposer un livre</h2>
+
+    <p>
+      Vous possédez un ouvrage intéressant ?
+      Proposez-le à notre équipe pour enrichir la bibliothèque.
+    </p>
+
+    <label for="TitreLivre">Titre du livre :</label>
+    <input type="text" id="TitreLivre" placeholder="Titre de l'ouvrage">
+
+    <label for="AuteurLivre">Auteur :</label>
+    <input type="text" id="AuteurLivre" placeholder="Nom de l'auteur (facultatif)">
+
+    <label for="DescriptionLivre">Description du livre :</label>
+    <textarea id="DescriptionLivre" placeholder="Présentez brièvement le contenu du livre..."></textarea>
+
+    <label for="PDFLivre">Fichier PDF :</label>
+    <input type="file" id="PDFLivre" accept=".pdf,application/pdf">
+
+    <button id="EnvoyerProposition" type="button">
+      Envoyer ma proposition
+    </button>
+
   </div>
 
-  <div class="CarteLivre">
-    <div class="Couverture">📘</div>
-    <h3 id="Livre3">Apprendre à Programmer</h3>
-    <p id="Desc3">Une introduction simple au développement web avec HTML, CSS et JavaScript.</p>
-    <button onclick="ouvrirLivre('Livre3','Apprendre à Programmer')">Lire</button>
-  </div>
-  </div>
 </div>
+
 
 <div class="BibliothequePersonnelle">
 
