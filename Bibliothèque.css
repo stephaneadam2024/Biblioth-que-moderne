@@ -438,3 +438,101 @@ main section {
   cursor: pointer;
   transform: translateY(-3px);
 }
+
+
+/* ESPACE DE PROPOSITION DE LIVRE */
+
+.PropositionLivre {
+  margin: 30px auto;
+  padding: 20px;
+  max-width: 500px;
+  background: #f5f7fa;
+  border: 1px solid #dce2e8;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* TITRE ET DESCRIPTION */
+
+.PropositionLivre h2 {
+  text-align: center;
+  color: #243b53;
+}
+
+.PropositionLivre p {
+  text-align: center;
+  color: #52606d;
+  line-height: 1.5;
+}
+
+/* ÉTIQUETTES */
+
+.PropositionLivre label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #334e68;
+}
+
+/* CHAMPS DE SAISIE */
+
+.PropositionLivre input,
+.PropositionLivre textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bcccdc;
+  border-radius: 7px;
+  box-sizing: border-box;
+  font-size: 15px;
+  background: white;
+}
+
+.PropositionLivre textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* BOUTON D'ENVOI */
+
+#EnvoyerProposition {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  background: #176b87;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#EnvoyerProposition:hover {
+  background: #12566d;
+}
+
+/* BOUTON POUR OUVRIR LE FORMULAIRE */
+
+#AfficherProposition {
+  display: block;
+  margin: 25px auto;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #176b87;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#AfficherProposition:hover {
+  background: #12566d;
+}
+
+/* ÉTAT MASQUÉ */
+
+.PropositionLivre[hidden] {
+  display: none;
+}
