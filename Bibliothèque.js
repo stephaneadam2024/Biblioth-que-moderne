@@ -424,3 +424,66 @@ window.addEventListener("pagehide", function() {
   adressesTemporaires.clear();
 
 });
+
+let boutonProposition = document.getElementById("AfficherProposition");
+let formulaireProposition = document.getElementById("FormulaireProposition");
+
+boutonProposition.addEventListener("click", function() {
+
+  formulaireProposition.hidden = !formulaireProposition.hidden;
+
+  if (formulaireProposition.hidden) {
+    boutonProposition.textContent = "📤 Proposer un livre";
+    boutonProposition.setAttribute("aria-expanded", "false");
+  } else {
+    boutonProposition.textContent = "✖ Fermer le formulaire";
+    boutonProposition.setAttribute("aria-expanded", "true");
+  }
+
+});
+
+
+let boutonEnvoyer = document.getElementById("EnvoyerProposition");
+
+boutonEnvoyer.addEventListener("click", function() {
+
+  let titre = document.getElementById("TitreLivre").value.trim();
+
+  let auteur = document.getElementById("AuteurLivre").value.trim();
+
+  let description = document.getElementById("DescriptionLivre").value.trim();
+
+  let fichier = document.getElementById("PDFLivre").files[0];
+
+  // Vérifier le titre
+  if (titre === "") {
+    alert("Veuillez renseigner le titre du livre !");
+    return;
+  }
+
+  // Vérifier la description
+  if (description === "") {
+    alert("Veuillez décrire le contenu du livre !");
+    return;
+  }
+
+  // Vérifier le fichier
+  if (!fichier) {
+    alert("Veuillez sélectionner un fichier PDF !");
+    return;
+  }
+
+  // Vérifier le format du fichier
+  if (!fichier.name.toLowerCase().endsWith(".pdf")) {
+    alert("Seuls les fichiers PDF sont acceptés !");
+    return;
+  }
+
+  alert(
+    "Toutes les informations sont correctement renseignées !\n\n" +
+    "Titre : " + titre + "\n" +
+    "Auteur : " + (auteur || "Non renseigné") + "\n\n" +
+    "La transmission au serveur sera disponible prochainement."
+  );
+
+});
