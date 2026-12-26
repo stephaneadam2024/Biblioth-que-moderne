@@ -35,10 +35,18 @@
     <p id="Desc3">Une introduction simple au développement web avec HTML, CSS et JavaScript</p>
     <button onclick="ouvrirLivre('Livre3','Apprendre à Programmer')">Lire</button>
   </div>
-  <div class="Galerie">
-    <input type="file" id="Fichier">
-<div id="MesLivres">
-<button id="Ajouter">Ajouter un livre</button>
+
+<div class="Galerie">
+
+  <input type="file" id="Fichier">
+
+  <button id="Ajouter" type="button">Ajouter un livre</button>
+
+  <div id="MesLivres">
+    <!-- Les fichiers ajoutés apparaîtront ici -->
+  </div>
+
+  <div class="Numerotation">
     <button>1</button>
     <button>2</button>
     <button>3</button>
@@ -49,7 +57,9 @@
     <button>8</button>
     <button>9</button>
   </div>
-  </div>
+
+</div>
+
     <button id="Retour">Retour</button>
   </div>
 <script src="Bibliothèque.js"></script>
