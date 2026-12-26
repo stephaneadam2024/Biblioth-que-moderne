@@ -296,3 +296,32 @@ main section {
   font-weight: bold;
   cursor: pointer;
 }
+
+
+/* =================================
+   ORGANISATION DES BIBLIOTHÈQUES
+================================= */
+
+.BibliothequeCommune,
+.BibliothequePersonnelle {
+  margin-bottom: 35px;
+}
+
+.BibliothequeCommune h2,
+.BibliothequePersonnelle h2 {
+  color: #174d36;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.BibliothequeCommune > p,
+.BibliothequePersonnelle > p {
+  color: #64736a;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.BibliothequePersonnelle {
+  padding-top: 25px;
+  border-top: 2px solid #e2e9e4;
+}
