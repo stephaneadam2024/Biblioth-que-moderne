@@ -98,7 +98,14 @@ function creerIdentifiant() {
   return Date.now().toString() + Math.random().toString(36).slice(2);
 }
 
+// ==========================================
+// 4.5 PAGINATION
+// ==========================================
 
+let livresEnregistres = [];
+let pageActuelle = 1;
+let livresParPage = 4;
+let limiteLivres = 36;
 // ==========================================
 // 5. AFFICHAGE D'UN LIVRE
 // ==========================================
@@ -146,11 +153,11 @@ function chargerLivres() {
 
   demandeLivres.onsuccess = function() {
 
-    document.getElementById("MesLivres").innerHTML = "";
+    livresEnregistres = demandeLivres.result;
 
-    demandeLivres.result.forEach(function(livre) {
-      afficherLivre(livre);
-    });
+    pageActuelle = 1;
+
+    afficherPage();
 
   };
 
@@ -159,18 +166,110 @@ function chargerLivres() {
     alert("Impossible de charger les fichiers.");
   };
 }
+// ==========================================
+// AFFICHAGE DES PAGES
+// ==========================================
 
+
+function afficherPage() {
+
+  let zoneLivres = document.getElementById("MesLivres");
+
+  // Calculer le nombre de pages nécessaires
+  let nombrePages = Math.ceil(livresEnregistres.length / livresParPage);
+
+  // Éviter de sélectionner une page inexistante
+  if (nombrePages === 0) {
+    pageActuelle = 1;
+  } else if (pageActuelle > nombrePages) {
+    pageActuelle = nombrePages;
+  }
+
+  // Vider les livres actuellement affichés
+  zoneLivres.innerHTML = "";
+
+  // Calculer les limites de la page
+  let debut = (pageActuelle - 1) * livresParPage;
+  let fin = debut + livresParPage;
+
+  // Sélectionner les livres de cette page
+  let livresPage = livresEnregistres.slice(debut, fin);
+
+  // Afficher les livres sélectionnés
+  livresPage.forEach(function(livre) {
+    afficherLivre(livre);
+  });
+
+  // Gérer les boutons de pagination
+  document.querySelectorAll(".Page").forEach(function(bouton) {
+
+    let numeroPage = Number(bouton.dataset.page);
+
+    // Afficher uniquement les pages disponibles
+    bouton.style.display = numeroPage <= nombrePages ? "" : "none";
+
+    // Mettre en évidence la page actuelle
+    bouton.classList.remove("actif");
+
+    if (numeroPage === pageActuelle) {
+      bouton.classList.add("actif");
+    }
+
+  });
+
+}
+
+// ==========================================
+// NAVIGATION ENTRE LES PAGES
+// ==========================================
+
+document.querySelectorAll(".Page").forEach(function(bouton) {
+
+  bouton.addEventListener("click", function() {
+
+    pageActuelle = Number(bouton.dataset.page);
+
+    afficherPage();
+
+  });
+
+});
+// ==========================================
+// DÉFILEMENT DE LA PAGINATION
+// ==========================================
+
+let numerotation = document.querySelector(".Numerotation");
+
+document.getElementById("Gauche").addEventListener("click", function() {
+
+  numerotation.scrollBy({
+    left: -120,
+    behavior: "smooth"
+  });
+
+});
+
+document.getElementById("Droite").addEventListener("click", function() {
+
+  numerotation.scrollBy({
+    left: 120,
+    behavior: "smooth"
+  });
+
+});
 
 // ==========================================
 // 7. AJOUT D'UN FICHIER
 // ==========================================
 
+
+
 boutonAjouter.addEventListener("click", function() {
 
-  let fichier = champFichier.files[0];
+  let fichiers = Array.from(champFichier.files);
 
-  if (!fichier) {
-    alert("Veuillez sélectionner un fichier !");
+  if (fichiers.length === 0) {
+    alert("Veuillez sélectionner au moins un fichier !");
     return;
   }
 
@@ -179,32 +278,91 @@ boutonAjouter.addEventListener("click", function() {
     return;
   }
 
-  let livreEnregistre = {
-    id: creerIdentifiant(),
-    nom: fichier.name,
-    fichier: fichier
-  };
+  boutonAjouter.disabled = true;
 
   let transaction = db.transaction(["livres"], "readwrite");
   let stockage = transaction.objectStore("livres");
 
-  stockage.add(livreEnregistre);
+  let comptage = stockage.count();
+
+  let nouveauxLivres = [];
+  let nombreRefuses = 0;
+
+  comptage.onsuccess = function() {
+
+    // Calculer les places encore disponibles
+    let placesDisponibles = limiteLivres - comptage.result;
+
+    // Déterminer combien de fichiers peuvent être ajoutés
+    let fichiersAcceptes = fichiers.slice(0, placesDisponibles);
+
+    nombreRefuses = fichiers.length - fichiersAcceptes.length;
+
+    // Préparer et enregistrer les fichiers acceptés
+    fichiersAcceptes.forEach(function(fichier) {
+
+      let livreEnregistre = {
+        id: creerIdentifiant(),
+        nom: fichier.name,
+        fichier: fichier
+      };
+
+      nouveauxLivres.push(livreEnregistre);
+
+      stockage.add(livreEnregistre);
+
+    });
+
+  };
 
   transaction.oncomplete = function() {
 
-    afficherLivre(livreEnregistre);
+    boutonAjouter.disabled = false;
+
+    // Actualiser la liste des livres
+    livresEnregistres.push(...nouveauxLivres);
+
+    if (nouveauxLivres.length > 0) {
+
+      pageActuelle = Math.ceil(
+        livresEnregistres.length / livresParPage
+      );
+
+      afficherPage();
+
+    }
 
     champFichier.value = "";
 
-    alert("Fichier ajouté avec succès !");
+    // Informer l'utilisateur du résultat
+    if (nombreRefuses > 0) {
+
+      alert(
+        nouveauxLivres.length + " fichier(s) ajouté(s).\n" +
+        nombreRefuses + " fichier(s) refusé(s).\n" +
+        "La limite de 36 livres est atteinte."
+      );
+
+    } else {
+
+      alert(nouveauxLivres.length + " fichier(s) ajouté(s) avec succès !");
+
+    }
+
   };
 
   transaction.onerror = function() {
+
+    boutonAjouter.disabled = false;
+
     console.error(transaction.error);
-    alert("Erreur pendant l'enregistrement du fichier.");
+
+    alert("Erreur pendant l'enregistrement des fichiers.");
+
   };
 
 });
+
 
 
 // ==========================================
@@ -220,14 +378,29 @@ function supprimerLivre(id, element) {
 
   transaction.oncomplete = function() {
 
-    element.remove();
+    // Retirer le livre de notre liste
+    livresEnregistres = livresEnregistres.filter(function(livre) {
+      return livre.id !== id;
+    });
 
+    // Libérer l'adresse temporaire
     let adresse = adressesTemporaires.get(id);
 
     if (adresse) {
       URL.revokeObjectURL(adresse);
       adressesTemporaires.delete(id);
     }
+
+    // Calculer le nombre de pages restantes
+    let nombrePages = Math.max(1, Math.ceil(livresEnregistres.length / livresParPage));
+
+    // Éviter de rester sur une page vide
+    if (pageActuelle > nombrePages) {
+      pageActuelle = nombrePages;
+    }
+
+    // Actualiser l'affichage
+    afficherPage();
 
   };
 
@@ -237,7 +410,6 @@ function supprimerLivre(id, element) {
   };
 
 }
-
 
 // ==========================================
 // 9. NETTOYAGE DES ADRESSES TEMPORAIRES
