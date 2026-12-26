@@ -12,56 +12,138 @@
   <div id="Titre">
   <h1>📚BIBLIOTHÈQUE MODERNE</h1>
   </div>
-  <div id="Accueil">
-    <h1>BIENVENUE DANS VOTRE ESPACE DE LECTURE PERSONNEL</h1>
-    <button id="Start">Accéder à ma bibliothèque</button>
+
+<!-- BARRE DE NAVIGATION -->
+<nav class="Menu">
+  <button id="NavAccueil" class="actif" type="button">Accueil</button>
+  <button id="NavLivres" type="button">Livres</button>
+  <button id="NavContact" type="button">Contact</button>
+  <button id="NavApropos" type="button">À propos</button>
+</nav>
+
+<!-- CONTENU DES RUBRIQUES -->
+
+<main>
+
+  <!-- ACCUEIL -->
+  
+<section id="Accueil">
+
+  <div class="Bienvenue">
+
+    <h2>👐Bienvenue dans Bibliothèque Moderne📚 </h2>
+
+    <h3>📖Un livre peut ouvrir mille horizons.</h3>
+
+    <p>
+      Découvrez un espace dédié à la lecture,
+      au savoir et à la créativité.
+    </p>
+
+    <button id="Decouvrir" type="button">
+      Découvrir la bibliothèque →
+    </button>
+
   </div>
-  <div id="Bibliotheque">
-  <div class="Menu">
-    <button>Accueil</button>
-    <button>Livres</button>
-    <button>Auteurs</button>
-    <button>Contact</button>
-    <button>À propos</button>
-   </div>
-  <div class="Livre">
-    <h3 id= "Livre1">📕Le Voyage Mystérieux</h3>
-    <p id="Desc1">Un jeune explorateur part à la découverte d'une île inconnue</p>
+
+</section>
+
+
+  <!-- LIVRES -->
+  <section id="Bibliotheque" style="display:none">
+
+    
+<div class="Livres">
+
+  <div class="CarteLivre">
+    <div class="Couverture">📕</div>
+    <h3 id="Livre1">Le Voyage Mystérieux</h3>
+    <p id="Desc1">Un jeune explorateur part à la découverte d'une île inconnue.</p>
     <button onclick="ouvrirLivre('Livre1', 'Le Voyage Mystérieux')">Lire</button>
-    <h3 id= "Livre2">📙Les Secrets de l'Espace</h3>
-    <p id="Desc2">Un livre qui explique les planètes, les étoiles et les galaxies</p>
+  </div>
+
+  <div class="CarteLivre">
+    <div class="Couverture">📙</div>
+    <h3 id="Livre2">Les Secrets de l'Espace</h3>
+    <p id="Desc2">Un livre qui explique les planètes, les étoiles et les galaxies.</p>
     <button onclick="ouvrirLivre('Livre2','Les Secrets de l\'Espace')">Lire</button>
-    <h3 id= "Livre3">📘Apprendre à Programmer</h3>
-    <p id="Desc3">Une introduction simple au développement web avec HTML, CSS et JavaScript</p>
+  </div>
+
+  <div class="CarteLivre">
+    <div class="Couverture">📘</div>
+    <h3 id="Livre3">Apprendre à Programmer</h3>
+    <p id="Desc3">Une introduction simple au développement web avec HTML, CSS et JavaScript.</p>
     <button onclick="ouvrirLivre('Livre3','Apprendre à Programmer')">Lire</button>
-  </div>
-
-<div class="Galerie">
-
-  <input type="file" id="Fichier">
-
-  <button id="Ajouter" type="button">Ajouter un livre</button>
-
-  <div id="MesLivres">
-    <!-- Les fichiers ajoutés apparaîtront ici -->
-  </div>
-
-  <div class="Numerotation">
-    <button>1</button>
-    <button>2</button>
-    <button>3</button>
-    <button>4</button>
-    <button>5</button>
-    <button>6</button>
-    <button>7</button>
-    <button>8</button>
-    <button>9</button>
   </div>
 
 </div>
 
-    <button id="Retour">Retour</button>
-  </div>
+
+    <div class="Galerie">
+      <input type="file" id="Fichier">
+      <button id="Ajouter" type="button">Ajouter un livre</button>
+
+      <div id="MesLivres"></div>
+
+      <div class="Numerotation">
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+      </div>
+    </div>
+<button id="Retour" type="button">← Retour à l'accueil</button>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="Contact" style="display:none">
+    <h2>Contact</h2>
+    <p>Cette rubrique sera bientôt disponible.</p>
+  </section>
+
+  <!-- À PROPOS -->
+  
+<section id="Apropos" style="display:none">
+
+  <h2>À propos de Bibliothèque Moderne 📚</h2>
+
+  <p>
+    Bienvenue dans Bibliothèque Moderne !
+  </p>
+
+  <p>
+    Bibliothèque Moderne est une plateforme conçue pour faciliter
+    l'accès aux livres et encourager la lecture, le partage des
+    connaissances et la créativité.
+  </p>
+
+  <h3>Notre vision</h3>
+
+  <p>
+    Faire de la lecture et de la création littéraire une expérience
+    accessible, simple et enrichissante pour tous.
+  </p>
+
+  <h3>Ce qui vous attend</h3>
+
+  <ul>
+    <li>Une bibliothèque commune pour découvrir des ouvrages.</li>
+    <li>Une bibliothèque personnelle pour conserver ses livres.</li>
+    <li>Un espace de publication pour partager ses créations.</li>
+    <li>Un espace de partage et de découverte.</li>
+  </ul>
+
+</section>
+
+
+</main>
+
+  
 <script src="Bibliothèque.js"></script>
 </body>
 
