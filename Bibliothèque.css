@@ -1,50 +1,298 @@
-body {
-  background-color: cyan;
-}
-#Accueil {
-  margin-top: 300px;
-  text-align: right;
+
+/* =================================
+   1. STYLE GÉNÉRAL
+================================= */
+
+* {
+  box-sizing: border-box;
 }
 
-#Start {
-  background-color: red;
+body {
+  margin: 0;
+  padding: 15px;
+  background-color: #f1f5f2;
+  font-family: Arial, sans-serif;
+  color: #26352d;
 }
+
+/* =================================
+   2. EN-TÊTE
+================================= */
+
 #Titre {
-  background-color: yellowgreen;
+  background-color: #174d36;
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+  border-radius: 12px;
+  margin-bottom: 20px;
 }
+
+#Titre h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+/* =================================
+   3. BARRE DE NAVIGATION
+================================= */
 
 .Menu {
   display: flex;
-  justify-content: space-between;
-  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: white;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px #00000010;
 }
 
 .Menu button {
-  background-color: gold;
-  margin-bottom: 10px;
+  background-color: #e5eee8;
+  color: #174d36;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.Menu button:hover {
+  background-color: #cbded1;
+}
+
+/* Rubrique actuellement ouverte */
+.Menu button.actif {
+  background-color: #174d36;
+  color: white;
+}
+
+/* =================================
+   4. CONTENU DES RUBRIQUES
+================================= */
+
+main section {
+  background-color: white;
+  padding: 22px;
+  border-radius: 12px;
+  min-height: 250px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+#Accueil {
+  text-align: center;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+/* =================================
+   5. LIVRES
+================================= */
+
+.Livre {
+  margin-bottom: 30px;
+}
+
+.Livre h3 {
+  color: #174d36;
+  margin-bottom: 8px;
+}
+
+.Livre p {
+  color: #64736a;
+  line-height: 1.5;
 }
 
 .Livre button {
-  background-color: coral;
+  background-color: #e77b42;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 7px;
+  cursor: pointer;
 }
 
-.Livre {
-  margin-bottom: 40px;
-}
+/* =================================
+   6. GALERIE PERSONNELLE
+================================= */
 
 .Galerie {
   display: grid;
-  gap: 10px;
-  
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e9e4;
+}
+
+.Galerie input {
+  max-width: 100%;
 }
 
 .Galerie button {
-  background-color: khaki;
+  background-color: #e8d99b;
+  color: #443a1d;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 7px;
+  cursor: pointer;
 }
-#Bibliotheque {
-  display: none;
+
+#MesLivres > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background-color: #f1f5f2;
+  border-radius: 8px;
 }
-#Retour {margin-top: 10px;
-  background-color: hwb(203 11% 30%);
-        }
+
+#MesLivres a {
+  color: #174d36;
+  overflow-wrap: anywhere;
+}
+
+/* =================================
+   7. PETITS ÉCRANS
+================================= */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 10px;
+  }
+
+  #Titre h1 {
+    font-size: 20px;
+  }
+
+  .Menu {
+    gap: 6px;
+  }
+
+  .Menu button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  main section {
+    padding: 16px;
+  }
+}
+
+/* =================================
+   CARTES DES LIVRES
+================================= */
+
+.Livres {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 5px 2px 15px;
+  scroll-snap-type: x mandatory;
+}
+
+.CarteLivre {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+}
+.Couverture {
+  background-color: #dce9df;
+  border-radius: 10px;
+  padding: 20px;
+  font-size: 45px;
+}
+
+.CarteLivre h3 {
+  color: #174d36;
+  font-size: 17px;
+}
+
+.CarteLivre p {
+  color: #64736a;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 65px;
+}
+
+.CarteLivre button {
+  background-color: #174d36;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+#Retour {
+  margin-top: 20px;
+  background-color: #e5eee8;
+  color: #174d36;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#Apropos h2,
+#Apropos h3 {
+  color: #174d36;
+}
+
+#Apropos p,
+#Apropos li {
+  line-height: 1.7;
+  color: #52645a;
+}
+
+#Apropos ul {
+  padding-left: 22px;
+}
+
+#Apropos li {
+  margin-bottom: 10px;
+}
+
+
+/* =================================
+   PAGE D'ACCUEIL
+================================= */
+
+.Bienvenue {
+  background-color: #174d36;
+  color: white;
+  padding: 45px 20px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.Bienvenue h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.Bienvenue h3 {
+  color: #d8eadd;
+  font-size: 20px;
+}
+
+.Bienvenue p {
+  color: #e4f0e8;
+  line-height: 1.7;
+  margin: 20px 0;
+}
+
+#Decouvrir {
+  background-color: white;
+  color: #174d36;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
