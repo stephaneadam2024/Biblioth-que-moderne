@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 
 <html>
-  
-<head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
   <title>Page web conception</title>
 <link rel="stylesheet" href="Bibliothèque.css">
 
@@ -54,7 +53,12 @@
   <section id="Bibliotheque" style="display:none">
 
     
-<div class="Livres">
+<div class="BibliothequeCommune">
+
+  <h2>📚 Bibliothèque commune</h2>
+  <p>Découvrez les ouvrages proposés par notre plateforme.</p>
+
+  <div class="Livres">
 
   <div class="CarteLivre">
     <div class="Couverture">📕</div>
@@ -76,10 +80,13 @@
     <p id="Desc3">Une introduction simple au développement web avec HTML, CSS et JavaScript.</p>
     <button onclick="ouvrirLivre('Livre3','Apprendre à Programmer')">Lire</button>
   </div>
-
+  </div>
 </div>
 
+<div class="BibliothequePersonnelle">
 
+  <h2>📂 Ma bibliothèque personnelle</h2>
+  <p>Retrouvez ici les livres que vous avez ajoutés.</p>
     <div class="Galerie">
       <input type="file" id="Fichier">
       <button id="Ajouter" type="button">Ajouter un livre</button>
@@ -99,6 +106,7 @@
       </div>
     </div>
 <button id="Retour" type="button">← Retour à l'accueil</button>
+  </div>
   </section>
 
   <!-- CONTACT -->
