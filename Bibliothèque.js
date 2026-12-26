@@ -34,31 +34,57 @@ demande.onerror = function() {
 // 2. RÉCUPÉRATION DES BOUTONS
 // ==========================================
 
-let boutonStart = document.getElementById("Start");
-let boutonRetour = document.getElementById("Retour");
 let boutonAjouter = document.getElementById("Ajouter");
 let champFichier = document.getElementById("Fichier");
 
-boutonStart.type = "button";
-boutonRetour.type = "button";
 boutonAjouter.type = "button";
 
 
 // ==========================================
-// 3. NAVIGATION
+// 3. NAVIGATION ENTRE LES RUBRIQUES
 // ==========================================
 
-boutonStart.addEventListener("click", function() {
-  document.getElementById("Accueil").style.display = "none";
-  document.getElementById("Bibliotheque").style.display = "block";
+function afficherSection(id) {
+
+  document.querySelectorAll("main section").forEach(function(section) {
+    section.style.display = "none";
+  });
+
+  document.getElementById(id).style.display = "block";
+
+  // Gestion du bouton actif
+  document.querySelectorAll(".Menu button").forEach(function(bouton) {
+    bouton.classList.remove("actif");
+  });
+
+  let nomBouton = id === "Bibliotheque" ? "NavLivres" :
+                  id === "Apropos" ? "NavApropos" :
+                  "Nav" + id;
+
+  document.getElementById(nomBouton).classList.add("actif");
+}
+
+document.getElementById("NavAccueil").addEventListener("click", function() {
+  afficherSection("Accueil");
 });
 
-boutonRetour.addEventListener("click", function() {
-  document.getElementById("Accueil").style.display = "block";
-  document.getElementById("Bibliotheque").style.display = "none";
+document.getElementById("NavLivres").addEventListener("click", function() {
+  afficherSection("Bibliotheque");
 });
 
+document.getElementById("NavContact").addEventListener("click", function() {
+  afficherSection("Contact");
+});
 
+document.getElementById("NavApropos").addEventListener("click", function() {
+  afficherSection("Apropos");
+});
+document.getElementById("Decouvrir").addEventListener("click", function() {
+  afficherSection("Bibliotheque");
+});
+document.getElementById("Retour").addEventListener("click", function() {
+  afficherSection("Accueil");
+});
 // ==========================================
 // 4. CRÉATION D'UN IDENTIFIANT UNIQUE
 // ==========================================
