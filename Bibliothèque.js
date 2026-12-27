@@ -694,7 +694,7 @@ document.getElementById("EnvoyerProposition").addEventListener("click", async ()
         formulaire.append("fichier_pdf", fichier);
 
         const reponse = await fetch(
-            "https://tpytukqjjbqmoubgpfkx.supabase.co/functions/v1/proposer-livre",
+            "https://tpytukqjjbqmoubgpfkx.supabase.co/functions/v1/proposer-livre-",
             {
                 method: "POST",
                 headers: {
