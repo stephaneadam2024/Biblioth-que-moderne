@@ -739,13 +739,64 @@ window.addEventListener("pagehide", () => {
 
 
 /* =========================================================
-   15. INITIALISATION
+   15. CHARGEMENT DU CATALOGUE COMMUN
 ========================================================= */
 
-// Afficher la page d'accueil au démarrage.
+async function chargerCatalogue() {
+    const catalogue = document.getElementById("CatalogueLivres");
 
+    if (!catalogue) {
+        console.error("Conteneur du catalogue introuvable.");
+        return;
+    }
+
+    catalogue.innerHTML = "<p>Chargement des livres...</p>";
+
+    const { data, error } = await clientSupabase
+        .from("propositions_livres")
+        .select("id, titre, auteur, description")
+        .eq("statut", "accepte")
+        .order("date_proposition", { ascending: false });
+
+   if (error) {
+    console.error("Erreur du catalogue :", error);
+
+    catalogue.innerHTML =
+        "<p>Erreur : " + error.message + "</p>";
+
+    return;
+   }
+
+    if (!data || data.length === 0) {
+       catalogue.innerHTML =
+            "<p>Aucun livre n'est encore disponible.</p>";
+        return;
+    }
+
+    catalogue.innerHTML = "";
+
+    data.forEach(livre => {
+        const carte = document.createElement("div");
+        carte.className = "CarteLivre";
+
+        const titre = document.createElement("h3");
+        titre.textContent = livre.titre;
+
+        const auteur = document.createElement("p");
+        auteur.textContent = livre.auteur || "Auteur inconnu";
+
+        const description = document.createElement("p");
+        description.textContent = livre.description;
+
+        carte.append(titre, auteur, description);
+        catalogue.appendChild(carte);
+    });
+}
+// Afficher la page d'accueil au démarrage.
 afficherSection("Accueil");
 
 // Vérifier l'état du compte.
-
 verifierSession();
+
+// Charger les livres acceptés.
+chargerCatalogue();
