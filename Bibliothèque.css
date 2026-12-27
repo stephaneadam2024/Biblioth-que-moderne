@@ -1,7 +1,7 @@
 
-/* =================================
-   1. STYLE GÉNÉRAL
-================================= */
+/* ==========================================
+   1. BASE ET STYLE GÉNÉRAL
+========================================== */
 
 * {
   box-sizing: border-box;
@@ -15,17 +15,25 @@ body {
   color: #26352d;
 }
 
-/* =================================
+
+/* ==========================================
    2. EN-TÊTE
-================================= */
+========================================== */
 
 #Titre {
-  background-color: #174d36;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 20px 10px;
+  margin-bottom: 20px;
+
+  background-color: #172554;
   color: white;
   text-align: center;
-  padding: 20px 10px;
   border-radius: 12px;
-  margin-bottom: 20px;
 }
 
 #Titre h1 {
@@ -33,247 +41,130 @@ body {
   font-size: 25px;
 }
 
-/* =================================
+#NavMonCompte {
+  padding: 11px 16px;
+
+  background-color: #F4C542;
+  color: #172554;
+
+  border: none;
+  border-radius: 9px;
+
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+#NavMonCompte:hover {
+  background-color: #C2B280;
+  transform: translateY(-2px);
+}
+
+#NavMonCompte.actif {
+  background-color: #C2B280;
+  color: #172554;
+}
+
+.IconeCompte {
+  font-size: 18px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+
+/* ==========================================
    3. BARRE DE NAVIGATION
-================================= */
+========================================== */
 
 .Menu {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  background-color: white;
-  padding: 12px;
-  border-radius: 12px;
+  gap: 12px;
+
+  padding: 14px;
   margin-bottom: 25px;
-  box-shadow: 0 2px 8px #00000010;
+
+  background-color: #FFFFFF;
+  border: 1px solid #E8E0D5;
+  border-radius: 14px;
+
+  box-shadow: 0 5px 15px #17255412;
 }
 
 .Menu button {
-  background-color: #e5eee8;
-  color: #174d36;
+  padding: 12px 19px;
+
+  background-color: #8B5E3C;
+  color: #FFFFFF;
+
   border: none;
-  padding: 12px 18px;
-  border-radius: 8px;
-  font-size: 15px;
+  border-radius: 10px;
+
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
+
+  box-shadow: 0 2px 5px #8B5E3C30;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .Menu button:hover {
-  background-color: #cbded1;
+  background-color: #C2B280;
+  color: #172554;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 9px #17255420;
 }
 
-/* Rubrique actuellement ouverte */
 .Menu button.actif {
-  background-color: #174d36;
-  color: white;
+  background-color: #F4C542;
+  color: #172554;
+  box-shadow: 0 3px 8px #F4C54250;
 }
 
-/* =================================
+.Menu button:active {
+  transform: scale(0.96);
+}
+
+
+/* ==========================================
    4. CONTENU DES RUBRIQUES
-================================= */
+========================================== */
 
 main section {
-  background-color: white;
-  padding: 22px;
-  border-radius: 12px;
   min-height: 250px;
+  padding: 22px;
+
+  background-color: white;
+  border-radius: 12px;
+
   box-shadow: 0 2px 8px #00000010;
 }
 
+
+/* ==========================================
+   5. PAGE D'ACCUEIL
+========================================== */
+
 #Accueil {
-  text-align: center;
   padding-top: 60px;
   padding-bottom: 60px;
+  text-align: center;
 }
-
-/* =================================
-   5. LIVRES
-================================= */
-
-.Livre {
-  margin-bottom: 30px;
-}
-
-.Livre h3 {
-  color: #174d36;
-  margin-bottom: 8px;
-}
-
-.Livre p {
-  color: #64736a;
-  line-height: 1.5;
-}
-
-.Livre button {
-  background-color: #e77b42;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-/* =================================
-   6. GALERIE PERSONNELLE
-================================= */
-
-.Galerie {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  padding-top: 15px;
-  border-top: 1px solid #e2e9e4;
-}
-
-.Galerie input {
-  max-width: 100%;
-}
-
-.Galerie button {
-  background-color: #e8d99b;
-  color: #443a1d;
-  border: none;
-  padding: 10px 14px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-#MesLivres > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 12px;
-  margin-bottom: 8px;
-  background-color: #f1f5f2;
-  border-radius: 8px;
-}
-
-#MesLivres a {
-  color: #174d36;
-  overflow-wrap: anywhere;
-}
-
-/* =================================
-   7. PETITS ÉCRANS
-================================= */
-
-@media (max-width: 480px) {
-
-  body {
-    padding: 10px;
-  }
-
-  #Titre h1 {
-    font-size: 20px;
-  }
-
-  .Menu {
-    gap: 6px;
-  }
-
-  .Menu button {
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-
-  main section {
-    padding: 16px;
-  }
-}
-
-/* =================================
-   CARTES DES LIVRES
-================================= */
-
-.Livres {
-  display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  padding: 5px 2px 15px;
-  scroll-snap-type: x mandatory;
-}
-
-.CarteLivre {
-  flex: 0 0 240px;
-  scroll-snap-align: start;
-}
-.Couverture {
-  background-color: #dce9df;
-  border-radius: 10px;
-  padding: 20px;
-  font-size: 45px;
-}
-
-.CarteLivre h3 {
-  color: #174d36;
-  font-size: 17px;
-}
-
-.CarteLivre p {
-  color: #64736a;
-  font-size: 14px;
-  line-height: 1.5;
-  min-height: 65px;
-}
-
-.CarteLivre button {
-  background-color: #174d36;
-  color: white;
-  border: none;
-  padding: 11px 22px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-#Retour {
-  margin-top: 20px;
-  background-color: #e5eee8;
-  color: #174d36;
-  border: none;
-  padding: 11px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-#Apropos h2,
-#Apropos h3 {
-  color: #174d36;
-}
-
-#Apropos p,
-#Apropos li {
-  line-height: 1.7;
-  color: #52645a;
-}
-
-#Apropos ul {
-  padding-left: 22px;
-}
-
-#Apropos li {
-  margin-bottom: 10px;
-}
-
-
-/* =================================
-   PAGE D'ACCUEIL
-================================= */
 
 .Bienvenue {
+  padding: 45px 20px;
+
   background-color: #174d36;
   color: white;
-  padding: 45px 20px;
+
   border-radius: 14px;
   text-align: center;
 }
 
 .Bienvenue h2 {
-  font-size: 26px;
   margin-bottom: 20px;
+  font-size: 26px;
 }
 
 .Bienvenue h3 {
@@ -282,25 +173,28 @@ main section {
 }
 
 .Bienvenue p {
+  margin: 20px 0;
   color: #e4f0e8;
   line-height: 1.7;
-  margin: 20px 0;
 }
 
 #Decouvrir {
+  padding: 13px 22px;
+
   background-color: white;
   color: #174d36;
+
   border: none;
-  padding: 13px 22px;
   border-radius: 8px;
+
   font-weight: bold;
   cursor: pointer;
 }
 
 
-/* =================================
-   ORGANISATION DES BIBLIOTHÈQUES
-================================= */
+/* ==========================================
+   6. BIBLIOTHÈQUES
+========================================== */
 
 .BibliothequeCommune,
 .BibliothequePersonnelle {
@@ -326,50 +220,121 @@ main section {
   border-top: 2px solid #e2e9e4;
 }
 
-.Numerotation {
+
+/* ==========================================
+   7. CARTES DES LIVRES
+========================================== */
+
+.Livres {
   display: flex;
-  justify-content: flex-start;
-  flex-wrap: nowrap;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 18px;
+
+  padding: 5px 2px 15px;
+
   overflow-x: auto;
-  overflow-y: hidden;
-  white-space: nowrap;
-  padding: 5px 2px 12px;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
 }
 
-.Numerotation button {
-  flex: 0 0 auto;
+.CarteLivre {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
 }
 
-.Numerotation button {
-  padding: 9px 14px;
-  border: 1px solid #174d36;
-  border-radius: 6px;
-  background: white;
+.Couverture {
+  padding: 20px;
+
+  background-color: #dce9df;
+  border-radius: 10px;
+
+  font-size: 45px;
+}
+
+.CarteLivre h3 {
   color: #174d36;
+  font-size: 17px;
+}
+
+.CarteLivre p {
+  min-height: 65px;
+
+  color: #64736a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.CarteLivre button {
+  padding: 11px 22px;
+
+  background-color: #174d36;
+  color: white;
+
+  border: none;
+  border-radius: 7px;
   cursor: pointer;
 }
 
-.Numerotation button.actif {
-  background: #174d36;
-  color: white;
+
+/* ==========================================
+   8. BIBLIOTHÈQUE PERSONNELLE
+========================================== */
+
+.Galerie {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+
+  padding-top: 15px;
+  border-top: 1px solid #e2e9e4;
 }
 
-/* =================================
-   PAGINATION
-================================= */
+.Galerie input {
+  max-width: 100%;
+}
+
+.Galerie button {
+  padding: 10px 14px;
+
+  background-color: #e8d99b;
+  color: #443a1d;
+
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+#MesLivres > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 12px;
+  margin-bottom: 8px;
+
+  background-color: #f1f5f2;
+  border-radius: 8px;
+}
+
+#MesLivres a {
+  color: #174d36;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   9. PAGINATION
+========================================== */
 
 .Pagination {
   display: flex;
   align-items: center;
   gap: 6px;
+
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  box-sizing: border-box;
+
   overflow: hidden;
 }
 
@@ -378,13 +343,16 @@ main section {
   align-items: center;
   justify-content: flex-start;
   flex: 1 1 0;
+
   min-width: 0;
+  gap: 8px;
+
   overflow-x: auto;
   overflow-y: hidden;
   flex-wrap: nowrap;
-  gap: 8px;
-  margin-top: 0;
+
   padding: 5px 2px 12px;
+
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -395,97 +363,113 @@ main section {
 }
 
 .Numerotation button {
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  box-sizing: border-box;
-
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 34px;
+
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  background-color: white;
+  color: #174d36;
 
   border: 1px solid #174d36;
   border-radius: 6px;
-  background: white;
-  color: #174d36;
+
   cursor: pointer;
 }
 
 .Numerotation button.actif {
-  background: #174d36;
+  background-color: #174d36;
   color: white;
 }
 
 .Defiler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 24px;
+
   width: 24px;
   height: 34px;
   min-height: 34px;
   max-height: 34px;
-  padding: 0;
-  box-sizing: border-box;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0;
+
+  background-color: transparent;
+  color: #174d36;
 
   border: none;
-  background: transparent;
-  color: #174d36;
+
   font-size: 15px;
   line-height: 1;
+
   cursor: pointer;
   transform: translateY(-3px);
 }
 
+#Retour {
+  margin-top: 20px;
+  padding: 11px 18px;
 
-/* ESPACE DE PROPOSITION DE LIVRE */
+  background-color: #e5eee8;
+  color: #174d36;
 
-.PropositionLivre {
-  margin: 30px auto;
-  padding: 20px;
-  max-width: 500px;
-  background: #f5f7fa;
-  border: 1px solid #dce2e8;
-  border-radius: 12px;
-  box-sizing: border-box;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-/* TITRE ET DESCRIPTION */
+
+/* ==========================================
+   10. PROPOSITION DE LIVRE
+========================================== */
+
+.PropositionLivre {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+
+  background-color: #f5f7fa;
+
+  border: 1px solid #dce2e8;
+  border-radius: 12px;
+}
 
 .PropositionLivre h2 {
-  text-align: center;
   color: #243b53;
+  text-align: center;
 }
 
 .PropositionLivre p {
-  text-align: center;
   color: #52606d;
   line-height: 1.5;
+  text-align: center;
 }
-
-/* ÉTIQUETTES */
 
 .PropositionLivre label {
   display: block;
   margin-top: 15px;
   margin-bottom: 6px;
-  font-weight: bold;
-  color: #334e68;
-}
 
-/* CHAMPS DE SAISIE */
+  color: #334e68;
+  font-weight: bold;
+}
 
 .PropositionLivre input,
 .PropositionLivre textarea {
   width: 100%;
   padding: 12px;
+
+  background-color: white;
+
   border: 1px solid #bcccdc;
   border-radius: 7px;
-  box-sizing: border-box;
+
   font-size: 15px;
-  background: white;
 }
 
 .PropositionLivre textarea {
@@ -493,46 +477,332 @@ main section {
   resize: vertical;
 }
 
-/* BOUTON D'ENVOI */
-
 #EnvoyerProposition {
   display: block;
   width: 100%;
+
   margin-top: 22px;
   padding: 13px;
+
+  background-color: #176b87;
+  color: white;
+
   border: none;
   border-radius: 7px;
-  background: #176b87;
-  color: white;
+
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
 }
 
 #EnvoyerProposition:hover {
-  background: #12566d;
+  background-color: #12566d;
 }
-
-/* BOUTON POUR OUVRIR LE FORMULAIRE */
 
 #AfficherProposition {
   display: block;
   margin: 25px auto;
   padding: 12px 20px;
+
+  background-color: #176b87;
+  color: white;
+
   border: none;
   border-radius: 8px;
-  background: #176b87;
-  color: white;
+
   font-size: 16px;
   cursor: pointer;
 }
 
 #AfficherProposition:hover {
-  background: #12566d;
+  background-color: #12566d;
 }
-
-/* ÉTAT MASQUÉ */
 
 .PropositionLivre[hidden] {
   display: none;
+}
+
+
+/* ==========================================
+   11. RUBRIQUE À PROPOS
+========================================== */
+
+#Apropos h2,
+#Apropos h3 {
+  color: #174d36;
+}
+
+#Apropos p,
+#Apropos li {
+  color: #52645a;
+  line-height: 1.7;
+}
+
+#Apropos ul {
+  padding-left: 22px;
+}
+
+#Apropos li {
+  margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   12. RUBRIQUE MON COMPTE
+========================================== */
+
+#MonCompte {
+  padding: 25px 20px;
+
+  background-color: #172554;
+  color: white;
+
+  border: 1px solid #263b70;
+  border-radius: 16px;
+
+  box-shadow: 0 5px 18px #17255430;
+}
+
+#MonCompte h2 {
+  margin-bottom: 10px;
+
+  color: white;
+  font-size: 25px;
+  text-align: center;
+}
+
+#MonCompte > p {
+  color: #CBD5E1;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#EtatCompte {
+  max-width: 450px;
+  margin: 18px auto;
+  padding: 13px;
+
+  background-color: #263B70;
+  color: #FFFFFF;
+
+  border-radius: 9px;
+
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+/* Cartes de connexion et inscription */
+
+#ZoneConnexion,
+#ZoneInscription {
+  max-width: 450px;
+  margin: 22px auto;
+  padding: 22px;
+
+  background-color: white;
+  color: #172554;
+
+  border: 1px solid #E8E0D5;
+  border-radius: 14px;
+
+  box-shadow: 0 5px 15px #17255412;
+}
+
+#MonCompte h3 {
+  margin-top: 0;
+  padding-bottom: 10px;
+
+  color: #7C3AED;
+  font-size: 19px;
+
+  border-bottom: 2px solid #F4C542;
+}
+
+/* Champs de saisie */
+
+#MonCompte input {
+  display: block;
+  width: 100%;
+
+  min-height: 44px;
+  margin: 14px 0;
+  padding: 12px;
+
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+
+  font-size: 15px;
+  outline: none;
+}
+
+#MonCompte input:focus {
+  border-color: #7C3AED;
+  box-shadow: 0 0 0 2px #7C3AED20;
+}
+
+/* Boutons de connexion et inscription */
+
+#BoutonConnexion,
+#BoutonInscription {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+
+  background-color: #7C3AED;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#BoutonConnexion:hover,
+#BoutonInscription:hover {
+  background-color: #6D28D9;
+}
+
+/* Déconnexion */
+
+#BoutonDeconnexion {
+  display: block;
+  min-width: 180px;
+
+  margin: 18px auto;
+  padding: 12px 20px;
+
+  background-color: #8B5E3C;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#BoutonDeconnexion:hover {
+  background-color: #A47148;
+  transform: translateY(-2px);
+}
+
+#BoutonDeconnexion:active {
+  transform: scale(0.97);
+}
+
+
+/* ==========================================
+   13. FICHE DE PROFIL
+========================================== */
+
+#FicheProfil {
+  max-width: 450px;
+  margin: 22px auto;
+  padding: 24px 20px;
+
+  background-color: #FFFFFF;
+  color: #172554;
+
+  border: 1px solid #E8E0D5;
+  border-radius: 16px;
+
+  text-align: center;
+  box-shadow: 0 5px 15px #00000015;
+}
+
+#FicheProfil h3 {
+  padding-bottom: 12px;
+
+  color: #172554;
+
+  border-bottom: 2px solid #F4C542;
+}
+
+.AvatarProfil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 75px;
+  height: 75px;
+  margin: 20px auto;
+
+  background-color: #F4C542;
+  border-radius: 50%;
+
+  font-size: 38px;
+}
+
+#FicheProfil p {
+  color: #64748B;
+  overflow-wrap: anywhere;
+}
+
+#FicheProfil #EmailProfil {
+  color: #7C3AED;
+  font-weight: bold;
+}
+
+.StatutProfil {
+  display: inline-block;
+  padding: 8px 14px;
+
+  background-color: #DCFCE7;
+  color: #166534 !important;
+
+  border-radius: 20px;
+
+  font-size: 13px;
+  font-weight: bold;
+}
+
+
+/* ==========================================
+   14. ADAPTATION AUX PETITS ÉCRANS
+========================================== */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 10px;
+  }
+
+  #Titre {
+    justify-content: space-between;
+  }
+
+  #Titre h1 {
+    font-size: 19px;
+  }
+
+  #NavMonCompte {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .Menu {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .Menu button {
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+
+  main section {
+    padding: 16px;
+  }
+
+  .Bienvenue h2 {
+    font-size: 22px;
+  }
+
+  .Bienvenue h3 {
+    font-size: 18px;
+  }
+
 }
