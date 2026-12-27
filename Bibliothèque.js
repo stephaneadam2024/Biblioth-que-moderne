@@ -1,424 +1,755 @@
 
-// ==========================================
-// 1. OUVERTURE DE LA BASE DE DONNÉES
-// ==========================================
+/* =========================================================
+   1. CONNEXION À SUPABASE
+========================================================= */
+
+const SUPABASE_URL = "https://tpytukqjjbqmoubgpfkx.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_sDCXrUfN_3-V2jthShFVCQ_-k4T4CvJ";
+
+const clientSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+
+/* =========================================================
+   2. GESTION DU COMPTE UTILISATEUR
+========================================================= */
+
+// Met à jour l'affichage selon l'état de connexion.
+
+function mettreAJourInterfaceCompte(session) {
+    const ficheProfil = document.getElementById("FicheProfil");
+    const zoneConnexion = document.getElementById("ZoneConnexion");
+    const zoneInscription = document.getElementById("ZoneInscription");
+    const etatCompte = document.getElementById("EtatCompte");
+    const emailProfil = document.getElementById("EmailProfil");
+    const pseudoProfil = document.getElementById("PseudoProfil");
+    const boutonDeconnexion = document.getElementById("BoutonDeconnexion");
+
+    if (session) {
+        const utilisateur = session.user;
+        const pseudo = utilisateur.user_metadata?.pseudo || "Lecteur";
+
+        ficheProfil.style.display = "block";
+        zoneConnexion.style.display = "none";
+        zoneInscription.style.display = "none";
+
+        pseudoProfil.textContent = pseudo;
+        emailProfil.textContent = utilisateur.email;
+
+        etatCompte.textContent = "Connecté";
+        boutonDeconnexion.style.display = "inline-block";
+
+    } else {
+        ficheProfil.style.display = "none";
+        zoneConnexion.style.display = "block";
+        zoneInscription.style.display = "block";
+
+        etatCompte.textContent = "Non connecté";
+        boutonDeconnexion.style.display = "none";
+    }
+}
+
+
+// Vérifie la session actuelle.
+
+async function verifierSession() {
+    const { data, error } = await clientSupabase.auth.getSession();
+
+    if (error) {
+        console.error("Erreur de vérification :", error.message);
+        return;
+    }
+
+    mettreAJourInterfaceCompte(data.session);
+}
+
+
+// Supabase signale les changements de session.
+
+clientSupabase.auth.onAuthStateChange((event, session) => {
+    mettreAJourInterfaceCompte(session);
+});
+
+
+// Inscription.
+
+document.getElementById("BoutonInscription").addEventListener("click", async () => {
+    const pseudo = document.getElementById("PseudoInscription").value.trim();
+    const email = document.getElementById("EmailInscription").value.trim();
+    const motDePasse = document.getElementById("MotDePasseInscription").value;
+
+    if (!pseudo || !email || !motDePasse) {
+        alert("Remplis tous les champs.");
+        return;
+    }
+
+    if (pseudo.length > 30) {
+        alert("Le pseudo ne doit pas dépasser 30 caractères.");
+        return;
+    }
+
+    if (motDePasse.length < 6) {
+        alert("Le mot de passe doit contenir au moins 6 caractères.");
+        return;
+    }
+
+    const { error } = await clientSupabase.auth.signUp({
+        email: email,
+        password: motDePasse,
+        options: {
+            data: {
+                pseudo: pseudo
+            },
+            emailRedirectTo: "https://stephaneadam2024.github.io/Biblioth-que-moderne/"
+        }
+    });
+
+    if (error) {
+        alert("Erreur d'inscription : " + error.message);
+    } else {
+        alert("Inscription réussie ! Vérifie ta boîte mail pour confirmer ton adresse.");
+    }
+});
+
+
+// Connexion.
+
+document.getElementById("BoutonConnexion").addEventListener("click", async () => {
+    const email = document.getElementById("EmailConnexion").value.trim();
+    const motDePasse = document.getElementById("MotDePasseConnexion").value;
+
+    if (!email || !motDePasse) {
+        alert("Remplis tous les champs.");
+        return;
+    }
+
+    const { error } = await clientSupabase.auth.signInWithPassword({
+        email: email,
+        password: motDePasse
+    });
+
+    if (error) {
+        alert("Erreur de connexion : " + error.message);
+    } else {
+        alert("Connexion réussie !");
+    }
+});
+
+
+// Modification du pseudo.
+
+document.getElementById("BoutonEnregistrerPseudo").addEventListener("click", async () => {
+    const nouveauPseudo = document.getElementById("NouveauPseudo").value.trim();
+
+    if (!nouveauPseudo) {
+        alert("Saisis un nouveau pseudo.");
+        return;
+    }
+
+    if (nouveauPseudo.length > 30) {
+        alert("Le pseudo ne doit pas dépasser 30 caractères.");
+        return;
+    }
+
+    const { data, error } = await clientSupabase.auth.updateUser({
+        data: {
+            pseudo: nouveauPseudo
+        }
+    });
+
+    if (error) {
+        alert("Erreur : " + error.message);
+    } else {
+        document.getElementById("PseudoProfil").textContent =
+            data.user.user_metadata.pseudo;
+
+        document.getElementById("NouveauPseudo").value = "";
+
+        alert("Pseudo modifié avec succès !");
+    }
+});
+
+
+// Déconnexion.
+
+document.getElementById("BoutonDeconnexion").addEventListener("click", async () => {
+    const { error } = await clientSupabase.auth.signOut();
+
+    if (error) {
+        alert("Erreur de déconnexion : " + error.message);
+    } else {
+        alert("Déconnexion réussie !");
+    }
+});
+
+
+/* =========================================================
+   3. NAVIGATION ENTRE LES SECTIONS
+========================================================= */
+
+function afficherSection(id) {
+    const section = document.getElementById(id);
+
+    if (!section) {
+        return;
+    }
+
+    // Masquer toutes les sections.
+
+    document.querySelectorAll("main section").forEach(element => {
+        element.style.display = "none";
+    });
+
+    // Afficher la section demandée.
+
+    section.style.display = "block";
+
+    // Retirer l'état actif de tous les boutons de navigation.
+
+    document.querySelectorAll(".Menu button, #NavMonCompte").forEach(bouton => {
+        bouton.classList.remove("actif");
+    });
+
+    // Associer chaque section à son bouton.
+
+    const correspondance = {
+        Accueil: "NavAccueil",
+        Bibliotheque: "NavLivres",
+        Contact: "NavContact",
+        Apropos: "NavApropos",
+        MonCompte: "NavMonCompte"
+    };
+
+    const boutonActif = document.getElementById(correspondance[id]);
+
+    if (boutonActif) {
+        boutonActif.classList.add("actif");
+    }
+}
+
+
+// Boutons de navigation.
+
+document.getElementById("NavAccueil").addEventListener("click", () => {
+    afficherSection("Accueil");
+});
+
+document.getElementById("NavLivres").addEventListener("click", () => {
+    afficherSection("Bibliotheque");
+});
+
+document.getElementById("NavContact").addEventListener("click", () => {
+    afficherSection("Contact");
+});
+
+document.getElementById("NavApropos").addEventListener("click", () => {
+    afficherSection("Apropos");
+});
+
+document.getElementById("NavMonCompte").addEventListener("click", () => {
+    afficherSection("MonCompte");
+});
+
+
+// Bouton Découvrir.
+
+const boutonDecouvrir = document.getElementById("Decouvrir");
+
+if (boutonDecouvrir) {
+    boutonDecouvrir.addEventListener("click", () => {
+        afficherSection("Bibliotheque");
+    });
+}
+
+
+// Bouton Retour.
+
+document.getElementById("Retour").addEventListener("click", () => {
+    afficherSection("Accueil");
+});
+
+
+/* =========================================================
+   4. BASE DE DONNÉES LOCALE INDEXEDDB
+========================================================= */
 
 let db;
+
 let adressesTemporaires = new Map();
 
-let demande = indexedDB.open("BibliothequeDB", 1);
+const requeteDB = indexedDB.open("BibliothequeDB", 1);
 
-demande.onupgradeneeded = function(event) {
-  let base = event.target.result;
+requeteDB.onupgradeneeded = event => {
+    const base = event.target.result;
 
-  if (!base.objectStoreNames.contains("livres")) {
-    base.createObjectStore("livres", { keyPath: "id" });
-  }
+    if (!base.objectStoreNames.contains("livres")) {
+        base.createObjectStore("livres", {
+            keyPath: "id"
+        });
+    }
 };
 
-demande.onsuccess = function(event) {
-  db = event.target.result;
-
-  console.log("Base de données ouverte !");
-
-  chargerLivres();
+requeteDB.onsuccess = event => {
+    db = event.target.result;
+    chargerLivres();
 };
 
-demande.onerror = function() {
-  console.error(demande.error);
-  alert("Impossible d'ouvrir la base de données.");
+requeteDB.onerror = () => {
+    alert("Impossible d'ouvrir la bibliothèque locale.");
 };
 
 
-// ==========================================
-// 2. RÉCUPÉRATION DES BOUTONS
-// ==========================================
+/* =========================================================
+   5. PARAMÈTRES DE LA BIBLIOTHÈQUE PERSONNELLE
+========================================================= */
 
-let boutonAjouter = document.getElementById("Ajouter");
-let champFichier = document.getElementById("Fichier");
+let livresEnregistres = [];
+
+let pageActuelle = 1;
+
+const livresParPage = 4;
+
+const limiteLivres = 36;
+
+const zoneLivres = document.getElementById("MesLivres");
+
+const boutonAjouter = document.getElementById("Ajouter");
+
+const champFichier = document.getElementById("Fichier");
 
 boutonAjouter.type = "button";
 
 
-// ==========================================
-// 3. NAVIGATION ENTRE LES RUBRIQUES
-// ==========================================
-
-function afficherSection(id) {
-
-  document.querySelectorAll("main section").forEach(function(section) {
-    section.style.display = "none";
-  });
-
-  document.getElementById(id).style.display = "block";
-
-  // Gestion du bouton actif
-  document.querySelectorAll(".Menu button").forEach(function(bouton) {
-    bouton.classList.remove("actif");
-  });
-
-  let nomBouton = id === "Bibliotheque" ? "NavLivres" :
-                  id === "Apropos" ? "NavApropos" :
-                  "Nav" + id;
-
-  document.getElementById(nomBouton).classList.add("actif");
-}
-
-document.getElementById("NavAccueil").addEventListener("click", function() {
-  afficherSection("Accueil");
-});
-
-document.getElementById("NavLivres").addEventListener("click", function() {
-  afficherSection("Bibliotheque");
-});
-
-document.getElementById("NavContact").addEventListener("click", function() {
-  afficherSection("Contact");
-});
-
-document.getElementById("NavApropos").addEventListener("click", function() {
-  afficherSection("Apropos");
-});
-document.getElementById("Decouvrir").addEventListener("click", function() {
-  afficherSection("Bibliotheque");
-});
-document.getElementById("Retour").addEventListener("click", function() {
-  afficherSection("Accueil");
-});
-// ==========================================
-// 4. CRÉATION D'UN IDENTIFIANT UNIQUE
-// ==========================================
+/* =========================================================
+   6. IDENTIFIANTS DES LIVRES
+========================================================= */
 
 function creerIdentifiant() {
+    if (crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
 
-  if (window.crypto && window.crypto.randomUUID) {
-    return window.crypto.randomUUID();
-  }
-
-  return Date.now().toString() + Math.random().toString(36).slice(2);
+    return Date.now().toString(36) +
+        Math.random().toString(36).substring(2);
 }
 
-// ==========================================
-// 4.5 PAGINATION
-// ==========================================
 
-let livresEnregistres = [];
-let pageActuelle = 1;
-let livresParPage = 4;
-let limiteLivres = 36;
-// ==========================================
-// 5. AFFICHAGE D'UN LIVRE
-// ==========================================
+/* =========================================================
+   7. ADRESSES TEMPORAIRES DES FICHIERS
+========================================================= */
+
+function obtenirAdresseTemporaire(livre) {
+    if (!adressesTemporaires.has(livre.id)) {
+        const adresse = URL.createObjectURL(livre.fichier);
+
+        adressesTemporaires.set(livre.id, adresse);
+    }
+
+    return adressesTemporaires.get(livre.id);
+}
+
+
+/* =========================================================
+   8. AFFICHAGE DES LIVRES
+========================================================= */
 
 function afficherLivre(livreEnregistre) {
+    const carte = document.createElement("div");
 
-  let element = document.createElement("div");
+    carte.className = "CarteLivre";
 
-  let livre = document.createElement("a");
-  livre.textContent = livreEnregistre.nom;
+    const lien = document.createElement("a");
 
-  let adresse = URL.createObjectURL(livreEnregistre.fichier);
+    lien.href = obtenirAdresseTemporaire(livreEnregistre);
 
-  adressesTemporaires.set(livreEnregistre.id, adresse);
+    lien.target = "_blank";
 
-  livre.href = adresse;
-  livre.target = "_blank";
-  livre.rel = "noopener";
+    lien.textContent = livreEnregistre.nom;
 
-  let bouton = document.createElement("button");
-  bouton.type = "button";
-  bouton.textContent = "Supprimer";
+    const boutonSupprimer = document.createElement("button");
 
-  bouton.addEventListener("click", function() {
-    supprimerLivre(livreEnregistre.id, element);
-  });
+    boutonSupprimer.type = "button";
 
-  element.appendChild(livre);
-  element.appendChild(bouton);
+    boutonSupprimer.textContent = "Supprimer";
 
-  document.getElementById("MesLivres").appendChild(element);
+    boutonSupprimer.addEventListener("click", () => {
+        supprimerLivre(livreEnregistre.id);
+    });
+
+    carte.appendChild(lien);
+
+    carte.appendChild(boutonSupprimer);
+
+    zoneLivres.appendChild(carte);
 }
 
 
-// ==========================================
-// 6. CHARGEMENT DES LIVRES
-// ==========================================
+/* =========================================================
+   9. CHARGEMENT DES LIVRES DEPUIS INDEXEDDB
+========================================================= */
 
 function chargerLivres() {
+    const transaction = db.transaction("livres", "readonly");
 
-  let transaction = db.transaction(["livres"], "readonly");
-  let stockage = transaction.objectStore("livres");
+    const stockage = transaction.objectStore("livres");
 
-  let demandeLivres = stockage.getAll();
+    const requete = stockage.getAll();
 
-  demandeLivres.onsuccess = function() {
+    requete.onsuccess = () => {
+        livresEnregistres = requete.result;
 
-    livresEnregistres = demandeLivres.result;
+        pageActuelle = 1;
 
-    pageActuelle = 1;
+        afficherPage();
+    };
 
-    afficherPage();
-
-  };
-
-  demandeLivres.onerror = function() {
-    console.error(demandeLivres.error);
-    alert("Impossible de charger les fichiers.");
-  };
+    requete.onerror = () => {
+        alert("Impossible de charger les livres.");
+    };
 }
-// ==========================================
-// AFFICHAGE DES PAGES
-// ==========================================
 
+
+/* =========================================================
+   10. PAGINATION
+========================================================= */
 
 function afficherPage() {
+    zoneLivres.innerHTML = "";
 
-  let zoneLivres = document.getElementById("MesLivres");
-
-  // Calculer le nombre de pages nécessaires
-  let nombrePages = Math.ceil(livresEnregistres.length / livresParPage);
-
-  // Éviter de sélectionner une page inexistante
-  if (nombrePages === 0) {
-    pageActuelle = 1;
-  } else if (pageActuelle > nombrePages) {
-    pageActuelle = nombrePages;
-  }
-
-  // Vider les livres actuellement affichés
-  zoneLivres.innerHTML = "";
-
-  // Calculer les limites de la page
-  let debut = (pageActuelle - 1) * livresParPage;
-  let fin = debut + livresParPage;
-
-  // Sélectionner les livres de cette page
-  let livresPage = livresEnregistres.slice(debut, fin);
-
-  // Afficher les livres sélectionnés
-  livresPage.forEach(function(livre) {
-    afficherLivre(livre);
-  });
-
-  // Gérer les boutons de pagination
-  document.querySelectorAll(".Page").forEach(function(bouton) {
-
-    let numeroPage = Number(bouton.dataset.page);
-
-    // Afficher uniquement les pages disponibles
-    bouton.style.display = numeroPage <= nombrePages ? "" : "none";
-
-    // Mettre en évidence la page actuelle
-    bouton.classList.remove("actif");
-
-    if (numeroPage === pageActuelle) {
-      bouton.classList.add("actif");
-    }
-
-  });
-
-}
-
-// ==========================================
-// NAVIGATION ENTRE LES PAGES
-// ==========================================
-
-document.querySelectorAll(".Page").forEach(function(bouton) {
-
-  bouton.addEventListener("click", function() {
-
-    pageActuelle = Number(bouton.dataset.page);
-
-    afficherPage();
-
-  });
-
-});
-// ==========================================
-// DÉFILEMENT DE LA PAGINATION
-// ==========================================
-
-let numerotation = document.querySelector(".Numerotation");
-
-document.getElementById("Gauche").addEventListener("click", function() {
-
-  numerotation.scrollBy({
-    left: -120,
-    behavior: "smooth"
-  });
-
-});
-
-document.getElementById("Droite").addEventListener("click", function() {
-
-  numerotation.scrollBy({
-    left: 120,
-    behavior: "smooth"
-  });
-
-});
-
-// ==========================================
-// 7. AJOUT D'UN FICHIER
-// ==========================================
-
-
-
-boutonAjouter.addEventListener("click", function() {
-
-  let fichiers = Array.from(champFichier.files);
-
-  if (fichiers.length === 0) {
-    alert("Veuillez sélectionner au moins un fichier !");
-    return;
-  }
-
-  if (!db) {
-    alert("La base de données n'est pas encore prête.");
-    return;
-  }
-
-  boutonAjouter.disabled = true;
-
-  let transaction = db.transaction(["livres"], "readwrite");
-  let stockage = transaction.objectStore("livres");
-
-  let comptage = stockage.count();
-
-  let nouveauxLivres = [];
-  let nombreRefuses = 0;
-
-  comptage.onsuccess = function() {
-
-    // Calculer les places encore disponibles
-    let placesDisponibles = limiteLivres - comptage.result;
-
-    // Déterminer combien de fichiers peuvent être ajoutés
-    let fichiersAcceptes = fichiers.slice(0, placesDisponibles);
-
-    nombreRefuses = fichiers.length - fichiersAcceptes.length;
-
-    // Préparer et enregistrer les fichiers acceptés
-    fichiersAcceptes.forEach(function(fichier) {
-
-      let livreEnregistre = {
-        id: creerIdentifiant(),
-        nom: fichier.name,
-        fichier: fichier
-      };
-
-      nouveauxLivres.push(livreEnregistre);
-
-      stockage.add(livreEnregistre);
-
-    });
-
-  };
-
-  transaction.oncomplete = function() {
-
-    boutonAjouter.disabled = false;
-
-    // Actualiser la liste des livres
-    livresEnregistres.push(...nouveauxLivres);
-
-    if (nouveauxLivres.length > 0) {
-
-      pageActuelle = Math.ceil(
+    const nombreDePages = Math.ceil(
         livresEnregistres.length / livresParPage
-      );
+    );
 
-      afficherPage();
-
+    if (pageActuelle > nombreDePages && nombreDePages > 0) {
+        pageActuelle = nombreDePages;
     }
 
-    champFichier.value = "";
+    const debut = (pageActuelle - 1) * livresParPage;
 
-    // Informer l'utilisateur du résultat
-    if (nombreRefuses > 0) {
+    const fin = debut + livresParPage;
 
-      alert(
-        nouveauxLivres.length + " fichier(s) ajouté(s).\n" +
-        nombreRefuses + " fichier(s) refusé(s).\n" +
-        "La limite de 36 livres est atteinte."
-      );
+    const livresDeLaPage = livresEnregistres.slice(debut, fin);
 
-    } else {
+    livresDeLaPage.forEach(livre => {
+        afficherLivre(livre);
+    });
 
-      alert(nouveauxLivres.length + " fichier(s) ajouté(s) avec succès !");
+    // Actualiser les boutons de pagination.
 
-    }
+    document.querySelectorAll(".Page").forEach(bouton => {
+        const numeroPage = Number(bouton.dataset.page);
 
-  };
+        bouton.style.display =
+            numeroPage <= nombreDePages ? "inline-block" : "none";
 
-  transaction.onerror = function() {
+        bouton.classList.toggle(
+            "actif",
+            numeroPage === pageActuelle
+        );
+    });
+}
 
-    boutonAjouter.disabled = false;
 
-    console.error(transaction.error);
+// Navigation entre les pages.
 
-    alert("Erreur pendant l'enregistrement des fichiers.");
+document.querySelectorAll(".Page").forEach(bouton => {
+    bouton.addEventListener("click", () => {
+        pageActuelle = Number(bouton.dataset.page);
 
-  };
-
+        afficherPage();
+    });
 });
 
 
+// Défilement vers la gauche et vers la droite.
 
-// ==========================================
-// 8. SUPPRESSION D'UN FICHIER
-// ==========================================
-
-function supprimerLivre(id, element) {
-
-  let transaction = db.transaction(["livres"], "readwrite");
-  let stockage = transaction.objectStore("livres");
-
-  stockage.delete(id);
-
-  transaction.oncomplete = function() {
-
-    // Retirer le livre de notre liste
-    livresEnregistres = livresEnregistres.filter(function(livre) {
-      return livre.id !== id;
+document.getElementById("Gauche").addEventListener("click", () => {
+    document.querySelector(".Numerotation").scrollBy({
+        left: -120,
+        behavior: "smooth"
     });
+});
 
-    // Libérer l'adresse temporaire
-    let adresse = adressesTemporaires.get(id);
+document.getElementById("Droite").addEventListener("click", () => {
+    document.querySelector(".Numerotation").scrollBy({
+        left: 120,
+        behavior: "smooth"
+    });
+});
 
-    if (adresse) {
-      URL.revokeObjectURL(adresse);
-      adressesTemporaires.delete(id);
+
+/* =========================================================
+   11. AJOUT DE LIVRES
+========================================================= */
+
+boutonAjouter.addEventListener("click", () => {
+    const fichiers = Array.from(champFichier.files);
+
+    if (fichiers.length === 0) {
+        alert("Sélectionne au moins un fichier.");
+        return;
     }
 
-    // Calculer le nombre de pages restantes
-    let nombrePages = Math.max(1, Math.ceil(livresEnregistres.length / livresParPage));
-
-    // Éviter de rester sur une page vide
-    if (pageActuelle > nombrePages) {
-      pageActuelle = nombrePages;
+    if (!db) {
+        alert("La bibliothèque n'est pas encore prête.");
+        return;
     }
 
-    // Actualiser l'affichage
-    afficherPage();
+    boutonAjouter.disabled = true;
 
-  };
+    const transaction = db.transaction("livres", "readwrite");
 
-  transaction.onerror = function() {
-    console.error(transaction.error);
-    alert("Impossible de supprimer ce fichier.");
-  };
+    const stockage = transaction.objectStore("livres");
 
+    const requeteComptage = stockage.count();
+
+    let livresAjoutes = [];
+
+    let nombreRefuses = 0;
+
+    requeteComptage.onsuccess = () => {
+        const placesDisponibles = Math.max(
+            0,
+            limiteLivres - requeteComptage.result
+        );
+
+        const fichiersAcceptes = fichiers.slice(
+            0,
+            placesDisponibles
+        );
+
+        nombreRefuses = fichiers.length - fichiersAcceptes.length;
+
+        fichiersAcceptes.forEach(fichier => {
+            const nouveauLivre = {
+                id: creerIdentifiant(),
+                nom: fichier.name,
+                fichier: fichier
+            };
+
+            stockage.add(nouveauLivre);
+
+            livresAjoutes.push(nouveauLivre);
+        });
+    };
+
+    requeteComptage.onerror = () => {
+        transaction.abort();
+    };
+
+    transaction.oncomplete = () => {
+        livresEnregistres.push(...livresAjoutes);
+
+        pageActuelle = Math.max(
+            1,
+            Math.ceil(livresEnregistres.length / livresParPage)
+        );
+
+        afficherPage();
+
+        champFichier.value = "";
+
+        boutonAjouter.disabled = false;
+
+        if (nombreRefuses > 0) {
+            alert(
+                livresAjoutes.length +
+                " livre(s) ajouté(s).\n" +
+                nombreRefuses +
+                " fichier(s) refusé(s) : limite de 36 livres atteinte."
+            );
+        } else {
+            alert(livresAjoutes.length + " livre(s) ajouté(s) !");
+        }
+    };
+
+    transaction.onerror = () => {
+        boutonAjouter.disabled = false;
+
+        alert("Une erreur est survenue pendant l'ajout des livres.");
+    };
+
+    transaction.onabort = () => {
+        boutonAjouter.disabled = false;
+
+        alert("L'ajout des livres a été annulé.");
+    };
+});
+
+
+/* =========================================================
+   12. SUPPRESSION DES LIVRES
+========================================================= */
+
+function supprimerLivre(id) {
+    if (!db) {
+        alert("La bibliothèque n'est pas disponible.");
+        return;
+    }
+
+    const confirmation = confirm(
+        "Veux-tu vraiment supprimer ce livre ?"
+    );
+
+    if (!confirmation) {
+        return;
+    }
+
+    const transaction = db.transaction("livres", "readwrite");
+
+    const stockage = transaction.objectStore("livres");
+
+    stockage.delete(id);
+
+    transaction.oncomplete = () => {
+        livresEnregistres = livresEnregistres.filter(
+            livre => livre.id !== id
+        );
+
+        // Libérer l'adresse temporaire du fichier.
+
+        if (adressesTemporaires.has(id)) {
+            URL.revokeObjectURL(adressesTemporaires.get(id));
+
+            adressesTemporaires.delete(id);
+        }
+
+        if (
+            pageActuelle > 1 &&
+            (pageActuelle - 1) * livresParPage >= livresEnregistres.length
+        ) {
+            pageActuelle--;
+        }
+
+        afficherPage();
+    };
+
+    transaction.onerror = () => {
+        alert("Impossible de supprimer ce livre.");
+    };
 }
 
-// ==========================================
-// 9. NETTOYAGE DES ADRESSES TEMPORAIRES
-// ==========================================
 
-window.addEventListener("pagehide", function() {
+/* =========================================================
+   13. PROPOSITION DE LIVRES
+========================================================= */
 
-  adressesTemporaires.forEach(function(adresse) {
-    URL.revokeObjectURL(adresse);
+// Afficher ou masquer le formulaire.
+
+const boutonProposition = document.getElementById("AfficherProposition");
+
+const formulaireProposition = document.getElementById("FormulaireProposition");
+
+boutonProposition.addEventListener("click", () => {
+    const formulaireCache = formulaireProposition.hidden;
+
+    formulaireProposition.hidden = !formulaireCache;
+
+    boutonProposition.textContent = formulaireCache
+        ? "Fermer le formulaire"
+        : "Proposer un livre";
+
+    boutonProposition.setAttribute(
+        "aria-expanded",
+        String(formulaireCache)
+    );
+});
+
+
+// Vérification du formulaire.
+
+
+document.getElementById("EnvoyerProposition").addEventListener("click", async () => {
+    const titre = document.getElementById("TitreLivre").value.trim();
+    const auteur = document.getElementById("AuteurLivre").value.trim();
+    const description = document.getElementById("DescriptionLivre").value.trim();
+    const fichier = document.getElementById("PDFLivre").files[0];
+
+    if (!titre || !description || !fichier) {
+        alert("Remplis le titre, la description et ajoute le fichier PDF.");
+        return;
+    }
+
+    if (!fichier.name.toLowerCase().endsWith(".pdf")) {
+        alert("Le fichier doit être au format PDF.");
+        return;
+    }
+
+    try {
+        const { data: sessionData, error: sessionError } =
+    await clientSupabase.auth.getSession();
+
+        if (sessionError || !sessionData.session) {
+            alert("Connecte-toi avant de proposer un livre.");
+            return;
+        }
+
+        const formulaire = new FormData();
+        formulaire.append("titre", titre);
+        formulaire.append("auteur", auteur);
+        formulaire.append("description", description);
+        formulaire.append("fichier_pdf", fichier);
+
+        const reponse = await fetch(
+            "https://tpytukqjjbqmoubgpfkx.supabase.co/functions/v1/proposer-livre",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${sessionData.session.access_token}`,
+                    "apikey": SUPABASE_ANON_KEY
+                },
+                body: formulaire
+            }
+        );
+
+        const resultat = await reponse.json();
+
+        if (!reponse.ok) {
+            throw new Error(resultat.error || "Échec de l'envoi.");
+        }
+
+        alert("🎉 " + resultat.message);
+
+        document.getElementById("TitreLivre").value = "";
+        document.getElementById("AuteurLivre").value = "";
+        document.getElementById("DescriptionLivre").value = "";
+        document.getElementById("PDFLivre").value = "";
+
+    } catch (erreur) {
+        console.error("Erreur de proposition :", erreur);
+        alert("Impossible d'envoyer la proposition : " + erreur.message);
+    }
+});
+
+
+/* =========================================================
+   14. NETTOYAGE DES ADRESSES TEMPORAIRES
+========================================================= */
+
+window.addEventListener("pagehide", () => {
+    adressesTemporaires.forEach(adresse => {
+        URL.revokeObjectURL(adresse);
+    });
+
+    adressesTemporaires.clear();
+});
+
+
+/* =========================================================
+   15. INITIALISATION
+========================================================= */
+
+// Afficher la page d'accueil au démarrage.
+
+afficherSection("Accueil");
+
+// Vérifier l'état du compte.
+
+verifierSession();
+L(adresse);
   });
 
   adressesTemporaires.clear();
