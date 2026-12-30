@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "bibliotheque-moderne-v1";
+const CACHE_NAME = "bibliotheque-moderne-v2";
 
 const FICHIERS = [
     "./",
